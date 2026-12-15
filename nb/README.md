@@ -31,6 +31,8 @@ Sett `totalItems = 0;`, `subtotal = 0;`, og husk å kalle `updateCartUI();` til 
 <details>
 <summary>Se eksempel på løsning</summary>
 
+Bytt ut den eksisterende tomme klikkfunksjonen med dette eksempelet. Ikke legg til en ekstra klikkfunksjon.
+
 ```js
 clearCartBtn.addEventListener('click', function () {
   totalItems = 0;
@@ -81,6 +83,10 @@ Endre varenavn, priser i `MENU` (og i `index.html`), eller farger i `style.css`.
 2. **Koble til `−`-knappene:** sjekk `if (counts[id] > 0)` før du trekker fra, så antallet aldri blir negativt.
 3. **10 % rabatt fra 150 kr:** sjekk grensen inne i `updateCartUI()`.
 
+På dette nivået kommer alle tall fra `counts`. Knappene `+` og `−` endrer nå bare `counts[id]`, aldri under null. I `updateCartUI()` setter du først `totalItems` og `subtotal` til null. Gå så gjennom `Object.keys(MENU)`: oppdater hvert `qty-*`, legg `counts[id]` til antallet og `counts[id] * MENU[id].price` til summen. Fjern de gamle oppdateringene av antall og sum fra knappene, så tallene ikke blir forskjellige.
+
+For «Tøm handlekurven» setter du `counts[id] = 0` for alle varene og kaller `updateCartUI()`. Legg til noen varer, tøm kurven og trykk `+` én gang. Da skal kurven vise akkurat én vare.
+
 <details>
 <summary>Hint til rabatt i updateCartUI()</summary>
 
@@ -89,8 +95,13 @@ const hasDiscount = subtotal >= DISCOUNT_AT;
 const finalTotal = hasDiscount ? Math.round(subtotal * 0.9) : subtotal;
 
 discountBannerEl.classList.toggle('active', hasDiscount);
+discountBannerEl.textContent = hasDiscount
+  ? "10 % rabatt er trukket fra"
+  : "Legg til varer for " + (DISCOUNT_AT - subtotal) + " kr for å få rabatt";
 finalPriceEl.textContent = finalTotal + ' kr';
 ```
+
+Test rabatten: Tre smoothier til 55 kr hver gir 165 kr. Med rabatt og avrunding blir det 149 kr. Fjern én smoothie. Da blir summen 110 kr uten rabatt.
 
 </details>
 
@@ -101,6 +112,8 @@ finalPriceEl.textContent = finalTotal + ' kr';
 1. **Kvittering (`#receiptList`):** vis rader for varer der `counts[id] > 0` (eller «Handlekurven er tom» når alle er `0`).
 2. **Kategorifilter (`.filter-btn`):** les `btn.dataset.filter` (`all`, `food`, `drink`) og legg til/fjern klassen `hidden` på `.item-card` basert på `card.dataset.category`.
 3. **Lagring i nettleseren (`localStorage`):** lagre `counts` med `localStorage.setItem('cafe_cart', JSON.stringify(counts))` og hent det når siden lastes.
+
+Når du laster inn kurven, bruker du bare kjente nøkler fra `MENU` med hele, ikke-negative antall. Hvis lagringen ikke kan leses, starter du med tom kurv. Kall deretter `updateCartUI()` for å vise antall, sum, rabatt og kvittering. Lagre også når kurven tømmes, så varene ikke kommer tilbake når siden lastes på nytt.
 
 ---
 

@@ -31,6 +31,8 @@
 <details>
 <summary>Посмотреть пример решения</summary>
 
+Замени этим примером существующую заготовку обработчика, а не добавляй рядом второй обработчик.
+
 ```js
 clearCartBtn.addEventListener('click', function () {
   totalItems = 0;
@@ -81,6 +83,10 @@ allPlusBtns.forEach(function (btn) {
 2. **Оживи кнопки `−`:** проверяй `if (counts[id] > 0)`, чтобы количество не ушло в минус.
 3. **Скидка 10% от 150 kr:** внутри `updateCartUI()` проверь условие.
 
+На этом уровне `counts` — источник всех чисел. Теперь кнопки `+` и `−` меняют только `counts[id]` (по-прежнему не ниже 0). В `updateCartUI()` сначала обнули `totalItems` и `subtotal`, затем пройдись по `Object.keys(MENU)`: обнови каждый `qty-*`, прибавь `counts[id]` к количеству и `counts[id] * MENU[id].price` к сумме. Не оставляй старое прибавление суммы в обработчиках: иначе две версии корзины начнут расходиться.
+
+Для «Очистить корзину» выставь `counts[id] = 0` для всех блюд и вызови `updateCartUI()`. Проверь: нажми `+` пару раз, очисти корзину и снова нажми `+`. Должно появиться ровно одно блюдо.
+
 <details>
 <summary>Подсказка для скидки в updateCartUI()</summary>
 
@@ -89,8 +95,13 @@ const hasDiscount = subtotal >= DISCOUNT_AT;
 const finalTotal = hasDiscount ? Math.round(subtotal * 0.9) : subtotal;
 
 discountBannerEl.classList.toggle('active', hasDiscount);
+discountBannerEl.textContent = hasDiscount
+  ? "Скидка 10% применена"
+  : "До скидки осталось " + (DISCOUNT_AT - subtotal) + " kr";
 finalPriceEl.textContent = finalTotal + ' kr';
 ```
+
+Проверь скидку: три смузи по 55 kr дают 165 kr, цена со скидкой — 149 kr (округление до целой кроны). Убери один смузи: итог снова 110 kr, скидки нет.
 
 </details>
 
@@ -101,6 +112,8 @@ finalPriceEl.textContent = finalTotal + ' kr';
 1. **Чек в корзине (`#receiptList`):** собирай строки только для блюд, где `counts[id] > 0` (или пиши «Корзина пока пуста», если все по нулям).
 2. **Фильтр меню (`.filter-btn`):** при клике на кнопку читай `btn.dataset.filter` (`all`, `food`, `drink`) и добавляй/убирай класс `hidden` у карточек `.item-card` по их `card.dataset.category`.
 3. **Память в браузере (`localStorage`):** сохраняй `counts` через `localStorage.setItem('cafe_cart', JSON.stringify(counts))` и загружай при старте страницы.
+
+После восстановления загружай только известные ключи из `MENU` с целым неотрицательным количеством; если сохранение испорчено или недоступно, начни с пустой корзины. Затем вызови `updateCartUI()` для выбранных блюд, суммы, скидки и чека. Сохраняй изменения и после очистки, чтобы удалённые блюда не вернулись после перезагрузки.
 
 ---
 
