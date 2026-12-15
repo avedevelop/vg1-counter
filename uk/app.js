@@ -1,9 +1,10 @@
 'use strict';
 
-// Поріг для знижки 10% (у кронах NOK)
+// ==================================================
+// 1. НАЛАШТУВАННЯ І МЕНЮ (уже готово, змінювати не треба)
+// ==================================================
 const DISCOUNT_AT = 150;
 
-// Меню з цінами за id
 const MENU = {
   cappuccino: { name: 'Капучино', price: 45 },
   toast: { name: 'Сирний тост', price: 65 },
@@ -11,48 +12,55 @@ const MENU = {
   smoothie: { name: 'Ягідний смузі', price: 55 },
 };
 
-// Початковий стан
+// ==================================================
+// 2. СТАН ЗАМОВЛЕННЯ (ці числа змінюються при кліках)
+// ==================================================
 let totalItems = 0;
 let subtotal = 0;
 
+// ==================================================
+// 3. ЕЛЕМЕНТИ НА СТОРІНЦІ (куди виводимо числа)
+// ==================================================
 const totalItemsEl = document.getElementById('totalItems');
 const subtotalEl = document.getElementById('subtotalPrice');
 const finalPriceEl = document.getElementById('finalPrice');
 const discountBannerEl = document.getElementById('discountBanner');
 const clearCartBtn = document.getElementById('clearCartBtn');
 
+// ==================================================
+// 4. ОНОВЛЕННЯ ЕКРАНА
+// ==================================================
 function updateCartUI() {
   totalItemsEl.textContent = String(totalItems);
   subtotalEl.textContent = subtotal + ' kr';
 
-  // РІВЕНЬ 2: якщо subtotal >= DISCOUNT_AT, застосуй знижку 10%
-  // і додай/прибери клас 'active' у discountBannerEl
+  // Для Рівня 2: тут можна додати знижку 10%, якщо subtotal >= DISCOUNT_AT
   finalPriceEl.textContent = subtotal + ' kr';
 }
 
-// Приклад: перша кнопка "+" уже працює одразу
-const firstPlusBtn = document.querySelector('.plus[data-id="cappuccino"]');
-if (firstPlusBtn) {
-  firstPlusBtn.addEventListener('click', function () {
-    totalItems += 1;
-    subtotal += MENU.cappuccino.price;
-    updateCartUI();
-  });
-}
+// ==================================================
+// 5. ГОТОВИЙ ПРИКЛАД: кнопка "+" біля Капучино вже працює!
+// ==================================================
+const cappuccinoBtn = document.querySelector('.plus[data-id="cappuccino"]');
+cappuccinoBtn.addEventListener('click', function () {
+  totalItems += 1;
+  subtotal += MENU.cappuccino.price;
+  updateCartUI();
+});
 
-// РІВЕНЬ 1 (Старт):
-// 1. Підключи ВСІ кнопки "+" через document.querySelectorAll('.plus') замість одного капучино.
-// 2. Підключи clearCartBtn: при кліку скидай totalItems = 0, subtotal = 0 і викликай updateCartUI().
-// 3. Зміни назви, ціни або кольори карток в index.html та style.css на свій смак.
+// ==================================================
+// 6. ПОЧИНАЙ ЗВІДСИ (твоя зона для коду)
+//    Детальні підказки по всіх рівнях є в uk/README.md
+// ==================================================
 
-// РІВЕНЬ 2 (База):
-// 1. Зберігай кількість кожної позиції (наприклад, об'єкт { cappuccino: 0, ... }) і оновлюй #qty-<id>.
-// 2. Підключи ВСІ кнопки "−", щоб вони прибирали 1 штуку (і не опускалися нижче 0).
-// 3. Додай знижку 10% при subtotal >= 150 всередині updateCartUI().
+// КРОК А: Оживи кнопку "Очистити кошик"
+// Коли на неї натискають, обнули totalItems та subtotal, а потім виклич updateCartUI().
+clearCartBtn.addEventListener('click', function () {
+  // Твій код тут:
+});
 
-// РІВЕНЬ 3 (Просунутий):
-// 1. Виводь список обраних страв усередині #receiptList (наприклад: "2x Сирний тост · 130 kr").
-// 2. Підключи кнопки .filter-btn ("all" / "food" / "drink"), щоб ховати та показувати картки .item-card.
-// 3. Зберігай та відновлюй кошик через localStorage.
+// КРОК Б: Оживи кнопки "+" для решти страв (toast, croissant, smoothie)
+// Простий спосіб: скопіюй приклад Капучино вище й заміни "cappuccino" на "toast" тощо.
+// Або подивись в uk/README.md коротший спосіб через document.querySelectorAll('.plus').
 
 updateCartUI();

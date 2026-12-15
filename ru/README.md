@@ -1,18 +1,116 @@
 # Заказ в школьном кафе · папка `ru`
 
-Открой `index.html` в браузере (или через Live Server в VS Code) и редактируй `app.js`, `index.html` и `style.css`.
+Не пугайся размера проекта. Весь дизайн и разметка уже готовы — тебе нужно редактировать только файл `app.js` (и по желанию менять названия или цвета в `index.html` и `style.css`).
 
-## Три уровня на выбор
+## Что где лежит
 
-1. **Уровень 1 (Старт):** подключи все кнопки `+` в `app.js`, оживи кнопку «Очистить корзину», поменяй названия, цены или цвета под себя.
-2. **Уровень 2 (База):** веди количество по каждому блюду (`#qty-<id>`), подключи кнопки `−` (не ниже `0`) и сделай скидку 10% при сумме от `150 kr`.
-3. **Уровень 3 (Продвинутый):** выводи строки чека в `#receiptList`, оживи фильтр «Всё / Еда / Напитки» и сохраняй корзину в `localStorage`.
+- `index.html` — кнопки и карточки блюд (уже готово)
+- `style.css` — цвета и отступы (уже готово)
+- `app.js` — вся логика на JavaScript (сюда пишем код)
 
-## Как отправить изменения
+## С чего начать (первые 2 минуты)
 
-```bash
-git status
-git add .
-git commit -m "Выполнил задания проекта кафе"
-git push
+1. Открой `index.html` в браузере (или через кнопку **Go Live** / Live Server в VS Code).
+2. Нажми `+` на карточке **Капучино** — сумма справа вырастет на `45 kr`. Остальные кнопки пока не подключены, их ты и оживишь.
+3. Открой `app.js` и прокрути вниз до блока `// 6. НАЧИНАЙ ОТСЮДА`.
+
+---
+
+## Уровень 1 · Старт
+
+### Шаг 1. Оживи кнопку «Очистить корзину»
+В `app.js` в самом низу уже есть заготовка `clearCartBtn.addEventListener('click', ...)`. Сделай так, чтобы при клике количество и сумма сбрасывались в `0`, а экран обновлялся.
+
+<details>
+<summary>Подсказка</summary>
+
+Поставь `totalItems = 0;`, `subtotal = 0;` и в конце обязательно вызови `updateCartUI();`, чтобы числа обновились на странице.
+
+</details>
+
+<details>
+<summary>Посмотреть пример решения</summary>
+
+```js
+clearCartBtn.addEventListener('click', function () {
+  totalItems = 0;
+  subtotal = 0;
+  updateCartUI();
+});
 ```
+
+</details>
+
+### Шаг 2. Оживи кнопки `+` у остальных блюд
+Их три: `toast` (Сырный тост), `croissant` (Круассан) и `smoothie` (Ягодный смузи).
+
+<details>
+<summary>Подсказка (простой способ — скопировать блок Капучино)</summary>
+
+Можно просто скопировать готовый блок для Капучино из шага 5 и поменять слово `cappuccino` на `toast`, потом на `croissant` и на `smoothie`.
+
+</details>
+
+<details>
+<summary>Подсказка (способ короче для всех кнопок сразу)</summary>
+
+```js
+const allPlusBtns = document.querySelectorAll('.plus');
+
+allPlusBtns.forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    const id = btn.dataset.id; // прочитает "cappuccino", "toast" и т.д.
+    totalItems += 1;
+    subtotal += MENU[id].price;
+    updateCartUI();
+  });
+});
+```
+Если используешь этот цикл, закомментируй старый пример с `cappuccinoBtn`, чтобы Капучино не считался дважды.
+
+</details>
+
+### Шаг 3. Настрой кафе под себя
+Поменяй названия блюд, цены в `MENU` (и в `index.html`, чтобы они совпадали на экране) или цвета в `style.css`.
+
+---
+
+## Уровень 2 · База
+
+1. **Считай количество каждого блюда отдельно:** создай объект `const counts = { cappuccino: 0, toast: 0, croissant: 0, smoothie: 0 };` и обновляй элемент `document.getElementById('qty-' + id).textContent = counts[id];`.
+2. **Оживи кнопки `−`:** проверяй `if (counts[id] > 0)`, чтобы количество не ушло в минус.
+3. **Скидка 10% от 150 kr:** внутри `updateCartUI()` проверь условие.
+
+<details>
+<summary>Подсказка для скидки в updateCartUI()</summary>
+
+```js
+const hasDiscount = subtotal >= DISCOUNT_AT;
+const finalTotal = hasDiscount ? Math.round(subtotal * 0.9) : subtotal;
+
+discountBannerEl.classList.toggle('active', hasDiscount);
+finalPriceEl.textContent = finalTotal + ' kr';
+```
+
+</details>
+
+---
+
+## Уровень 3 · Продвинутый
+
+1. **Чек в корзине (`#receiptList`):** собирай строки только для блюд, где `counts[id] > 0` (или пиши «Корзина пока пуста», если все по нулям).
+2. **Фильтр меню (`.filter-btn`):** при клике на кнопку читай `btn.dataset.filter` (`all`, `food`, `drink`) и добавляй/убирай класс `hidden` у карточек `.item-card` по их `card.dataset.category`.
+3. **Память в браузере (`localStorage`):** сохраняй `counts` через `localStorage.setItem('cafe_cart', JSON.stringify(counts))` и загружай при старте страницы.
+
+---
+
+## Как сохранить изменения в Git
+
+- **Если ты создал свою копию через «Use this template»** и склонировал её:
+  ```bash
+  git status
+  git add .
+  git commit -m "Сделал мини-кафе"
+  git push
+  ```
+- **Если ты клонировал без копии (только локально):** команда `git push` выдаст ошибку прав, и это нормально — твоя работа всё равно сохранена на твоём ноутбуке.

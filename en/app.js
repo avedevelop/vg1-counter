@@ -1,9 +1,10 @@
 'use strict';
 
-// Discount threshold in NOK
+// ==================================================
+// 1. SETTINGS & MENU (ready to use, no need to edit)
+// ==================================================
 const DISCOUNT_AT = 150;
 
-// Menu prices by item id
 const MENU = {
   cappuccino: { name: 'Cappuccino', price: 45 },
   toast: { name: 'Cheese Toast', price: 65 },
@@ -11,48 +12,55 @@ const MENU = {
   smoothie: { name: 'Berry Smoothie', price: 55 },
 };
 
-// Simple starter state
+// ==================================================
+// 2. ORDER STATE (numbers that change on clicks)
+// ==================================================
 let totalItems = 0;
 let subtotal = 0;
 
+// ==================================================
+// 3. PAGE ELEMENTS (where numbers are displayed)
+// ==================================================
 const totalItemsEl = document.getElementById('totalItems');
 const subtotalEl = document.getElementById('subtotalPrice');
 const finalPriceEl = document.getElementById('finalPrice');
 const discountBannerEl = document.getElementById('discountBanner');
 const clearCartBtn = document.getElementById('clearCartBtn');
 
+// ==================================================
+// 4. UPDATE THE SCREEN
+// ==================================================
 function updateCartUI() {
   totalItemsEl.textContent = String(totalItems);
   subtotalEl.textContent = subtotal + ' kr';
 
-  // LEVEL 2: apply a 10% discount when subtotal >= DISCOUNT_AT
-  // and add/remove the 'active' class on discountBannerEl
+  // For Level 2: apply a 10% discount here when subtotal >= DISCOUNT_AT
   finalPriceEl.textContent = subtotal + ' kr';
 }
 
-// Example: first "+" button works out of the box
-const firstPlusBtn = document.querySelector('.plus[data-id="cappuccino"]');
-if (firstPlusBtn) {
-  firstPlusBtn.addEventListener('click', function () {
-    totalItems += 1;
-    subtotal += MENU.cappuccino.price;
-    updateCartUI();
-  });
-}
+// ==================================================
+// 5. WORKING EXAMPLE: the "+" button for Cappuccino works!
+// ==================================================
+const cappuccinoBtn = document.querySelector('.plus[data-id="cappuccino"]');
+cappuccinoBtn.addEventListener('click', function () {
+  totalItems += 1;
+  subtotal += MENU.cappuccino.price;
+  updateCartUI();
+});
 
-// LEVEL 1 (Start):
-// 1. Wire ALL "+" buttons (document.querySelectorAll('.plus')) instead of only cappuccino.
-// 2. Wire clearCartBtn so clicking it resets totalItems = 0, subtotal = 0, and calls updateCartUI().
-// 3. Customize dish names, prices, or card colors in index.html & style.css.
+// ==================================================
+// 6. START HERE (your coding area)
+//    Step-by-step hints for all 3 levels are in en/README.md
+// ==================================================
 
-// LEVEL 2 (Core):
-// 1. Track per-item counts (e.g. an object { cappuccino: 0, ... }) and update #qty-<id>.
-// 2. Wire ALL "−" buttons so they subtract 1 (and never go below 0).
-// 3. Implement the 10% discount when subtotal >= 150 inside updateCartUI().
+// STEP A: Wire the "Clear cart" button
+// When clicked, reset totalItems and subtotal to 0, then call updateCartUI().
+clearCartBtn.addEventListener('click', function () {
+  // Your code here:
+});
 
-// LEVEL 3 (Advanced):
-// 1. Render itemized rows inside #receiptList (e.g. "2x Cheese Toast · 130 kr").
-// 2. Wire .filter-btn clicks ("all" / "food" / "drink") to filter visible .item-card elements.
-// 3. Save and restore the cart in localStorage.
+// STEP B: Wire the "+" buttons for the other items (toast, croissant, smoothie)
+// Easy way: copy the Cappuccino example above and replace "cappuccino" with "toast", etc.
+// Or check en/README.md for the shorter loop using document.querySelectorAll('.plus').
 
 updateCartUI();

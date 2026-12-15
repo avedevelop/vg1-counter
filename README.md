@@ -2,124 +2,125 @@
 
 Язык / Мова / Language / Språk: [Русский](#русский) | [Українська](#українська) | [English](#english) | [Norsk bokmål](#norsk-bokmål)
 
-Открой папку со своим языком (`ru/`, `uk/`, `en/` или `nb/`) — внутри готовый `index.html`, `style.css`, `app.js` с комментариями на выбранном языке и своя инструкция.
+---
 
-```
-vg1-cafe-cart/
-├── ru/   # Русский
-├── uk/   # Українська
-├── en/   # English
-└── nb/   # Norsk bokmål
-```
+## Какую папку открыть (выбери свой язык)
+
+Внутри папки лежит уже готовая страница (`index.html`), стили (`style.css`), файл для кода (`app.js`) и подробная пошаговая инструкция с подсказками:
+
+- [Русский → `ru/README.md`](ru/README.md)
+- [Українська → `uk/README.md`](uk/README.md)
+- [English → `en/README.md`](en/README.md)
+- [Norsk bokmål → `nb/README.md`](nb/README.md)
 
 ---
 
 ## Русский
 
-### Как начать
+### Два способа работать с проектом
 
-1. Склонируй репозиторий (или сделай Fork в свой аккаунт, если хочешь пушить к себе):
-   ```bash
-   git clone https://github.com/avedevelop/vg1-cafe-cart.git
-   cd vg1-cafe-cart/ru
-   ```
-2. Открой `ru/index.html` в браузере (или через Live Server в VS Code) и редактируй `ru/app.js`, `ru/index.html`, `ru/style.css`.
+1. **Способ 1 (своя копия на GitHub, чтобы работал `git push`):**
+   - Нажми зелёную кнопку **«Use this template» → «Create a new repository»** наверху этой страницы.
+   - У тебя создастся **твой собственный** репозиторий с этим проектом.
+   - Склонируй **свою** ссылку:
+     ```bash
+     git clone https://github.com/<твой-ник>/vg1-cafe-cart.git
+     cd vg1-cafe-cart/ru
+     ```
+   - Теперь в конце можно делать `git add .`, `git commit -m "..."` и `git push` — всё улетит в твой GitHub.
 
-### Три уровня на выбор
+2. **Способ 2 (просто скачать к себе на ноутбук, без `git push`):**
+   - Если не хочется создавать копию на GitHub, можешь сразу склонировать этот репозиторий:
+     ```bash
+     git clone https://github.com/avedevelop/vg1-cafe-cart.git
+     cd vg1-cafe-cart/ru
+     ```
+   - **Почему здесь нельзя делать `git push`?** Это чужой (наш общий) репозиторий, и GitHub не даст в него записать (`403 Permission denied`). Работать локально, проверять сайт в браузере и коммитить к себе на ноутбук можно, просто `git push` не нужен.
 
-1. **Уровень 1 (Старт):** подключи все кнопки `+` в `app.js` (через `document.querySelectorAll('.plus')`), оживи кнопку «Очистить корзину» и настрой названия, цены или цвета карточек под себя.
-2. **Уровень 2 (База):** считай количество каждого товара (`#qty-<id>`), подключи кнопки `−` (не ниже `0`) и сделай скидку 10% при сумме от `150 kr`.
-3. **Уровень 3 (Продвинутый):** выводи строки чека в `#receiptList`, оживи фильтр «Всё / Еда / Напитки» (`.filter-btn`) и сохраняй корзину в `localStorage`.
+### С чего начать после скачивания
 
-### Как отправить в GitHub
-
-```bash
-git status
-git add .
-git commit -m "Выполнил задания проекта кафе"
-git push
-```
+Открой `ru/index.html` в браузере и загляни в [ru/README.md](ru/README.md) — там пошагово расписано, куда нажать и с какой строки `ru/app.js` начать, плюс есть раскрывающиеся подсказки.
 
 ---
 
 ## Українська
 
-### Як почати
+### Два способи працювати з проєктом
 
-1. Склонуй репозиторій (або зроби Fork у свій акаунт, якщо хочеш пушити до себе):
-   ```bash
-   git clone https://github.com/avedevelop/vg1-cafe-cart.git
-   cd vg1-cafe-cart/uk
-   ```
-2. Відкрий `uk/index.html` у браузері (або через Live Server у VS Code) та редагуй `uk/app.js`, `uk/index.html`, `uk/style.css`.
+1. **Спосіб 1 (власна копія на GitHub, щоб працював `git push`):**
+   - Натисни зелену кнопку **«Use this template» → «Create a new repository»** вгорі цієї сторінки.
+   - У тебе з’явиться **твій власний** репозиторій із цим проєктом.
+   - Склонуй **своє** посилання:
+     ```bash
+     git clone https://github.com/<твій-нік>/vg1-cafe-cart.git
+     cd vg1-cafe-cart/uk
+     ```
+   - Тоді наприкінці можна виконати `git add .`, `git commit -m "..."` і `git push` — усе збережеться на твоєму GitHub.
 
-### Три рівні на вибір
+2. **Спосіб 2 (просто завантажити на ноутбук, без `git push`):**
+   - Якщо не хочеться створювати копію на GitHub, можеш одразу клонувати цей репозиторій:
+     ```bash
+     git clone https://github.com/avedevelop/vg1-cafe-cart.git
+     cd vg1-cafe-cart/uk
+     ```
+   - **Чому тут не можна робити `git push`?** Це чужий репозиторій-шаблон, і GitHub заблокує запис (`403 Permission denied`). Працювати локально та тестувати сайт у браузері можна без проблем, просто `git push` тут не потрібен.
 
-1. **Рівень 1 (Старт):** підключи всі кнопки `+` в `app.js` (через `document.querySelectorAll('.plus')`), оживи кнопку «Очистити кошик» і підлаштуй назви, ціни або кольори карток.
-2. **Рівень 2 (База):** рахуй кількість кожного товару (`#qty-<id>`), підключи кнопки `−` (не нижче `0`) та зроби знижку 10% при сумі від `150 kr`.
-3. **Рівень 3 (Просунутий):** виводь рядки чека в `#receiptList`, оживи фільтр «Усе / Їжа / Напої» (`.filter-btn`) та зберігай кошик у `localStorage`.
+### З чого почати після завантаження
 
-### Як відправити в GitHub
-
-```bash
-git status
-git add .
-git commit -m "Виконав завдання проєкту кафе"
-git push
-```
+Відкрий `uk/index.html` у браузері та подивись [uk/README.md](uk/README.md) — там покроково показано, з якого рядка `uk/app.js` почати, та є підказки, які можна розгорнути.
 
 ---
 
 ## English
 
-### Getting started
+### Two ways to work with this project
 
-1. Clone the repository (or fork it to your own account before pushing):
-   ```bash
-   git clone https://github.com/avedevelop/vg1-cafe-cart.git
-   cd vg1-cafe-cart/en
-   ```
-2. Open `en/index.html` in a browser (or via VS Code Live Server) and edit `en/app.js`, `en/index.html`, and `en/style.css`.
+1. **Option 1 (your own GitHub copy so `git push` works):**
+   - Click the green **«Use this template» → «Create a new repository»** button at the top of this page.
+   - That creates **your own** repository with all starter files.
+   - Clone **your own** URL:
+     ```bash
+     git clone https://github.com/<your-username>/vg1-cafe-cart.git
+     cd vg1-cafe-cart/en
+     ```
+   - When done, `git add .`, `git commit -m "..."`, and `git push` will push straight to your GitHub.
 
-### Three levels to choose from
+2. **Option 2 (local only, without `git push`):**
+   - If you prefer not to create a new repository on GitHub, clone this repo directly:
+     ```bash
+     git clone https://github.com/avedevelop/vg1-cafe-cart.git
+     cd vg1-cafe-cart/en
+     ```
+   - **Why can’t you `git push` here?** This is a shared template repository you don’t have write access to (`403 Permission denied`). You can still edit everything locally and preview in the browser — just skip `git push`.
 
-1. **Level 1 (Start):** wire all `+` buttons in `app.js` (`document.querySelectorAll('.plus')`), wire `Clear cart`, and customize item names, prices, or colors.
-2. **Level 2 (Core):** track per-item counts (`#qty-<id>`), wire `−` buttons (never below `0`), and apply a 10% discount when `subtotal >= 150`.
-3. **Level 3 (Advanced):** render itemized rows inside `#receiptList`, wire `All / Food / Drinks` (`.filter-btn`), and persist the cart in `localStorage`.
+### Where to start
 
-### Push to GitHub
-
-```bash
-git status
-git add .
-git commit -m "Complete cafe cart track"
-git push
-```
+Open `en/index.html` in your browser and read [en/README.md](en/README.md) for a step-by-step walkthrough and expandable hints.
 
 ---
 
 ## Norsk bokmål
 
-### Slik kommer du i gang
+### To måter å jobbe med prosjektet på
 
-1. Klon repoet (eller lag en Fork på din egen konto hvis du vil pushe dit):
-   ```bash
-   git clone https://github.com/avedevelop/vg1-cafe-cart.git
-   cd vg1-cafe-cart/nb
-   ```
-2. Åpne `nb/index.html` i nettleseren (eller med Live Server i VS Code) og rediger `nb/app.js`, `nb/index.html` og `nb/style.css`.
+1. **Alternativ 1 (din egen kopi på GitHub så `git push` virker):**
+   - Klikk den grønne knappen **«Use this template» → «Create a new repository»** øverst på denne siden.
+   - Da får du **ditt eget** repo med startprosjektet.
+   - Klon **din egen** lenke:
+     ```bash
+     git clone https://github.com/<ditt-brukernavn>/vg1-cafe-cart.git
+     cd vg1-cafe-cart/nb
+     ```
+   - Da kan du gjøre `git add .`, `git commit -m "..."` og `git push` rett til din egen GitHub.
 
-### Tre nivåer å velge mellom
+2. **Alternativ 2 (kun lokalt på PC-en, uten `git push`):**
+   - Hvis du ikke vil lage et nytt repo på GitHub, kan du klone dette direkte:
+     ```bash
+     git clone https://github.com/avedevelop/vg1-cafe-cart.git
+     cd vg1-cafe-cart/nb
+     ```
+   - **Hvorfor kan du ikke kjøre `git push` her?** Dette er et felles mal-repo du ikke har skrivetilgang til (`403 Permission denied`). Du kan fint redigere og teste lokalt i nettleseren — bare hopp over `git push`.
 
-1. **Nivå 1 (Start):** koble til alle `+`-knappene i `app.js` (`document.querySelectorAll('.plus')`), få «Tøm handlekurven» til å virke, og tilpass varenavn, priser eller farger.
-2. **Nivå 2 (Basis):** hold styr på antall per vare (`#qty-<id>`), koble til `−`-knappene (ikke under `0`) og legg inn 10 % rabatt når `subtotal >= 150`.
-3. **Nivå 3 (Viderekommen):** vis varelinjer i `#receiptList`, koble til filterknappene «Alle / Mat / Drikke» (`.filter-btn`) og lagre handlekurven i `localStorage`.
+### Hvor skal jeg begynne?
 
-### Push til GitHub
-
-```bash
-git status
-git add .
-git commit -m "Fullførte skolekafé-oppgaven"
-git push
-```
+Åpne `nb/index.html` i nettleseren og se i [nb/README.md](nb/README.md) for steg-for-steg veiledning og hint.
