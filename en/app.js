@@ -47,11 +47,11 @@ if (firstPlusBtn) {
 
 // LEVEL 2 (Core):
 // 1. Track per-item counts (e.g. an object { cappuccino: 0, ... }) and update #qty-<id>.
-// 2. Wire ALL "−" buttons so they subtract 1 (and never go below 0!).
+// 2. Wire ALL "−" buttons so they subtract 1 (and never go below 0).
 // 3. Implement the 10% discount when subtotal >= 150 inside updateCartUI().
 
 // LEVEL 3 (Advanced):
-// 1. Render itemized rows inside #receiptList (e.g. "2x Cheese Toast — 130 kr").
+// 1. Render itemized rows inside #receiptList (e.g. "2x Cheese Toast · 130 kr").
 // 2. Wire .filter-btn clicks ("all" / "food" / "drink") to filter visible .item-card elements.
 // 3. Save and restore the cart in localStorage.
 

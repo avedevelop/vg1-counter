@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Школьное кафе · VG1 IM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="head">
+      <div>
+        <p class="kicker">VG1 IM · JS Проект</p>
+        <h1>Заказ в школьном кафе</h1>
+        <p class="subtitle">Добавь позиции из меню. При заказе от <strong>150 kr</strong> действует скидка 10%.</p>
+      </div>
+
+      <!-- УРОВЕНЬ 3: подключи эти кнопки фильтра в app.js -->
+      <div class="filters" role="group" aria-label="Фильтр меню">
+        <button type="button" class="filter-btn active" data-filter="all">Всё</button>
+        <button type="button" class="filter-btn" data-filter="food">Еда</button>
+        <button type="button" class="filter-btn" data-filter="drink">Напитки</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="menu-grid" id="menuGrid">
+        <article class="item-card" data-category="drink" data-id="cappuccino" data-price="45">
+          <div class="item-top">
+            <span class="tag">Напиток</span>
+            <strong class="price">45 kr</strong>
+          </div>
+          <h2>Капучино</h2>
+          <div class="item-actions">
+            <button type="button" class="btn-qty minus" data-id="cappuccino">−</button>
+            <span class="qty" id="qty-cappuccino">0</span>
+            <button type="button" class="btn-qty plus" data-id="cappuccino">+</button>
+          </div>
+        </article>
+
+        <article class="item-card" data-category="food" data-id="toast" data-price="65">
+          <div class="item-top">
+            <span class="tag">Еда</span>
+            <strong class="price">65 kr</strong>
+          </div>
+          <h2>Сырный тост</h2>
+          <div class="item-actions">
+            <button type="button" class="btn-qty minus" data-id="toast">−</button>
+            <span class="qty" id="qty-toast">0</span>
+            <button type="button" class="btn-qty plus" data-id="toast">+</button>
+          </div>
+        </article>
+
+        <article class="item-card" data-category="food" data-id="croissant" data-price="35">
+          <div class="item-top">
+            <span class="tag">Еда</span>
+            <strong class="price">35 kr</strong>
+          </div>
+          <h2>Круассан</h2>
+          <div class="item-actions">
+            <button type="button" class="btn-qty minus" data-id="croissant">−</button>
+            <span class="qty" id="qty-croissant">0</span>
+            <button type="button" class="btn-qty plus" data-id="croissant">+</button>
+          </div>
+        </article>
+
+        <article class="item-card" data-category="drink" data-id="smoothie" data-price="55">
+          <div class="item-top">
+            <span class="tag">Напиток</span>
+            <strong class="price">55 kr</strong>
+          </div>
+          <h2>Ягодный смузи</h2>
+          <div class="item-actions">
+            <button type="button" class="btn-qty minus" data-id="smoothie">−</button>
+            <span class="qty" id="qty-smoothie">0</span>
+            <button type="button" class="btn-qty plus" data-id="smoothie">+</button>
+          </div>
+        </article>
+      </section>
+
+      <aside class="cart-card" id="cartCard">
+        <h2>Ваш заказ</h2>
+
+        <div class="discount-banner" id="discountBanner">
+          Наберите 150 kr, чтобы получить скидку 10%
+        </div>
+
+        <!-- УРОВЕНЬ 3: выведи строки чека внутри #receiptList -->
+        <ul class="receipt-list" id="receiptList">
+          <li class="empty-msg">Корзина пока пуста</li>
+        </ul>
+
+        <div class="totals">
+          <div class="row">
+            <span>Позиций</span>
+            <strong id="totalItems">0</strong>
+          </div>
+          <div class="row">
+            <span>Сумма</span>
+            <strong id="subtotalPrice">0 kr</strong>
+          </div>
+          <div class="row total-row">
+            <span>Итого</span>
+            <strong id="finalPrice">0 kr</strong>
+          </div>
+        </div>
+
+        <button type="button" class="btn-clear" id="clearCartBtn">Очистить корзину</button>
+      </aside>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
