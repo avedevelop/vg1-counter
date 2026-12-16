@@ -3,7 +3,7 @@
 **Code → Download ZIP** · **Use this template → Create a new repository** · **git clone**
 
 ```sh
-git clone https://github.com/avedevelop/vg1-cafe-cart.git
+git clone https://github.com/avedevelop/vg1-counter.git
 ```
 
 **[Счётчик · ru/](ru/README.md)**
