@@ -1,3 +1,22 @@
+# 5 · JavaScript · + / − / 0
+
+**[Счётчик → ru/counter.html](ru/counter.html)** · Открой файл в браузере и в VS Code. Кафе (index.html) не нужно.
+
+**[Лічильник → uk/counter.html](uk/counter.html)** · Відкрий файл у браузері та VS Code. Кафе (index.html) не потрібне.
+
+**[Counter → en/counter.html](en/counter.html)** · Open the file in your browser and in VS Code. Skip the café (index.html).
+
+**[Teller → nb/counter.html](nb/counter.html)** · Åpne filen i nettleseren og i VS Code. Du trenger ikke kaféen (index.html).
+
+```sh
+git clone https://github.com/avedevelop/vg1-cafe-cart.git
+```
+
+---
+
+<details>
+<summary>Дополнительно · Додатково · Optional · Ekstra: Café</summary>
+
 # School Café Order · VG1 IM (`vg1-cafe-cart`)
 
 Язык / Мова / Language / Språk: [Русский](#русский) | [Українська](#українська) | [English](#english) | [Norsk bokmål](#norsk-bokmål)
@@ -124,3 +143,5 @@ Open `en/index.html` in your browser and read [en/README.md](en/README.md) for a
 ### Hvor skal jeg begynne?
 
 Åpne `nb/index.html` i nettleseren og se i [nb/README.md](nb/README.md) for steg-for-steg veiledning og hint.
+
+</details>

@@ -1,3 +1,7 @@
+> **[5. Teller → counter.html](counter.html)** · Åpne filen i nettleseren og i VS Code. Du trenger ikke kaféen (index.html).
+
+---
+
 # Bestilling i skolekafeen · `nb`-mappen
 
 Ikke bli skremt av størrelsen på prosjektet. Designet og HTML-en er allerede ferdig — du trenger bare å redigere `app.js` (og eventuelt endre navn eller farger i `index.html` og `style.css`).

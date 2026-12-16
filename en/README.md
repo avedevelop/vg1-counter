@@ -1,3 +1,7 @@
+> **[5. Counter → counter.html](counter.html)** · Open the file in your browser and in VS Code. Skip the café (index.html).
+
+---
+
 # School Café Order · `en` folder
 
 Don’t worry about the size of the project. The layout and styling are already done — you mainly edit `app.js` (and optionally tweak names or colors in `index.html` and `style.css`).
