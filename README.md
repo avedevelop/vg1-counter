@@ -1,25 +1,12 @@
-# VG1 IM · JavaScript · + / − / 0
+# VG1 IM · JavaScript · Counter
 
-**Code → Download ZIP** · **Use this template → Create a new repository** · **git clone**
+**[Русский](ru/README.md) · [Українська](uk/README.md) · [English](en/README.md) · [Norsk](nb/README.md)**
+
+Каждое руководство объясняет оба способа: создать свою копию через **Use this template** или скачать через **git clone** без отправки. Если Git нет, открой **Code → Download ZIP** и распакуй архив.
+
+Each guide explains how to use your own GitHub copy, clone without pushing, or download a ZIP if you do not have Git. Follow the instructions in your language, then open that folder’s index.html in your browser and app.js in VS Code.
 
 ```sh
-git clone https://github.com/avedevelop/vg1-counter.git
+git clone https://github.com/avedevelop/vg1-counter
+cd vg1-counter
 ```
-
-**[Счётчик · ru/](ru/README.md)**
-
-Открой папку своего языка. Запусти index.html в браузере, открой app.js в VS Code.
-
-**[Лічильник · uk/](uk/README.md)**
-
-Відкрий папку своєї мови. Запусти index.html у браузері, відкрий app.js у VS Code.
-
-**[Counter · en/](en/README.md)**
-
-Open your language folder. Open index.html in a browser and app.js in VS Code.
-
-**[Teller · nb/](nb/README.md)**
-
-Velg mappen med språket ditt. Åpne index.html i nettleseren og app.js i VS Code.
-
-**+ → + → − → Reset** · 2 → 4 → 3 → 0
