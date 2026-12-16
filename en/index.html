@@ -1,115 +1,30 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mini Café · VG1 IM</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counter · VG1 IM</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="page">
-    <header class="head">
-      <div>
-        <p class="kicker">VG1 IM · JS Project</p>
-        <h1>School Café Order</h1>
-        <p class="subtitle">Pick items from the menu. Orders from <strong>150 kr</strong> get a 10% discount.</p>
-      </div>
-
-      <!-- LEVEL 3: Wire these filter buttons in app.js -->
-      <div class="filters" role="group" aria-label="Category filter">
-        <button type="button" class="filter-btn active" data-filter="all">All</button>
-        <button type="button" class="filter-btn" data-filter="food">Food</button>
-        <button type="button" class="filter-btn" data-filter="drink">Drinks</button>
-      </div>
-    </header>
-
-    <div class="layout">
-      <section class="menu-grid" id="menuGrid">
-        <article class="item-card" data-category="drink" data-id="cappuccino" data-price="45">
-          <div class="item-top">
-            <span class="tag">Drink</span>
-            <strong class="price">45 kr</strong>
-          </div>
-          <h2>Cappuccino</h2>
-          <div class="item-actions">
-            <button type="button" class="btn-qty minus" data-id="cappuccino">−</button>
-            <span class="qty" id="qty-cappuccino">0</span>
-            <button type="button" class="btn-qty plus" data-id="cappuccino">+</button>
-          </div>
-        </article>
-
-        <article class="item-card" data-category="food" data-id="toast" data-price="65">
-          <div class="item-top">
-            <span class="tag">Food</span>
-            <strong class="price">65 kr</strong>
-          </div>
-          <h2>Cheese Toast</h2>
-          <div class="item-actions">
-            <button type="button" class="btn-qty minus" data-id="toast">−</button>
-            <span class="qty" id="qty-toast">0</span>
-            <button type="button" class="btn-qty plus" data-id="toast">+</button>
-          </div>
-        </article>
-
-        <article class="item-card" data-category="food" data-id="croissant" data-price="35">
-          <div class="item-top">
-            <span class="tag">Food</span>
-            <strong class="price">35 kr</strong>
-          </div>
-          <h2>Croissant</h2>
-          <div class="item-actions">
-            <button type="button" class="btn-qty minus" data-id="croissant">−</button>
-            <span class="qty" id="qty-croissant">0</span>
-            <button type="button" class="btn-qty plus" data-id="croissant">+</button>
-          </div>
-        </article>
-
-        <article class="item-card" data-category="drink" data-id="smoothie" data-price="55">
-          <div class="item-top">
-            <span class="tag">Drink</span>
-            <strong class="price">55 kr</strong>
-          </div>
-          <h2>Berry Smoothie</h2>
-          <div class="item-actions">
-            <button type="button" class="btn-qty minus" data-id="smoothie">−</button>
-            <span class="qty" id="qty-smoothie">0</span>
-            <button type="button" class="btn-qty plus" data-id="smoothie">+</button>
-          </div>
-        </article>
-      </section>
-
-      <aside class="cart-card" id="cartCard">
-        <h2>Your Order</h2>
-
-        <div class="discount-banner" id="discountBanner">
-          Add 150 kr to unlock 10% discount
-        </div>
-
-        <!-- LEVEL 3: Render itemized receipt rows inside #receiptList -->
-        <ul class="receipt-list" id="receiptList">
-          <li class="empty-msg">Cart is empty</li>
-        </ul>
-
-        <div class="totals">
-          <div class="row">
-            <span>Items</span>
-            <strong id="totalItems">0</strong>
-          </div>
-          <div class="row">
-            <span>Subtotal</span>
-            <strong id="subtotalPrice">0 kr</strong>
-          </div>
-          <div class="row total-row">
-            <span>Total</span>
-            <strong id="finalPrice">0 kr</strong>
-          </div>
-        </div>
-
-        <button type="button" class="btn-clear" id="clearCartBtn">Clear cart</button>
-      </aside>
-    </div>
-  </main>
-
-  <script src="app.js"></script>
+<main>
+<h1>Counter</h1>
+<section>
+  <output id="value">0</output>
+  <button type="button" onclick="plus()">+</button>
+  <button type="button" onclick="minus()">−</button>
+  <button type="button" onclick="resetCount()">Reset</button>
+</section>
+<p>Only “+” works so far. Open <b>app.js</b> in VS Code. Save your changes and refresh the page after each edit.</p>
+<ol>
+<li>Make “+” add 2 instead of 1.</li>
+<li>Use “+” as an example. Make “−” subtract 1.</li>
+<li>Make “Reset” set the number back to zero.</li>
+</ol>
+<p><b>Test:</b> press +, +, −, Reset. You should see 2 → 4 → 3 → 0.</p>
+<details><summary>Hint</summary><p>Each button needs two lines: change <code>count</code>, then call <code>show();</code> to display the number.</p></details>
+<p>Bonus: stop “−” from going below zero.</p>
+</main>
+<script src="app.js"></script>
 </body>
 </html>

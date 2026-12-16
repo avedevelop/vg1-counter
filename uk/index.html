@@ -1,115 +1,30 @@
 <!doctype html>
 <html lang="uk">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Шкільне кафе · VG1 IM</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лічильник · VG1 IM</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="page">
-    <header class="head">
-      <div>
-        <p class="kicker">VG1 IM · JS Проєкт</p>
-        <h1>Замовлення у шкільному кафе</h1>
-        <p class="subtitle">Обирай страви з меню. При замовленні від <strong>150 kr</strong> діє знижка 10%.</p>
-      </div>
-
-      <!-- РІВЕНЬ 3: підключи ці кнопки фільтра в app.js -->
-      <div class="filters" role="group" aria-label="Фільтр меню">
-        <button type="button" class="filter-btn active" data-filter="all">Усе</button>
-        <button type="button" class="filter-btn" data-filter="food">Їжа</button>
-        <button type="button" class="filter-btn" data-filter="drink">Напої</button>
-      </div>
-    </header>
-
-    <div class="layout">
-      <section class="menu-grid" id="menuGrid">
-        <article class="item-card" data-category="drink" data-id="cappuccino" data-price="45">
-          <div class="item-top">
-            <span class="tag">Напій</span>
-            <strong class="price">45 kr</strong>
-          </div>
-          <h2>Капучино</h2>
-          <div class="item-actions">
-            <button type="button" class="btn-qty minus" data-id="cappuccino">−</button>
-            <span class="qty" id="qty-cappuccino">0</span>
-            <button type="button" class="btn-qty plus" data-id="cappuccino">+</button>
-          </div>
-        </article>
-
-        <article class="item-card" data-category="food" data-id="toast" data-price="65">
-          <div class="item-top">
-            <span class="tag">Їжа</span>
-            <strong class="price">65 kr</strong>
-          </div>
-          <h2>Сирний тост</h2>
-          <div class="item-actions">
-            <button type="button" class="btn-qty minus" data-id="toast">−</button>
-            <span class="qty" id="qty-toast">0</span>
-            <button type="button" class="btn-qty plus" data-id="toast">+</button>
-          </div>
-        </article>
-
-        <article class="item-card" data-category="food" data-id="croissant" data-price="35">
-          <div class="item-top">
-            <span class="tag">Їжа</span>
-            <strong class="price">35 kr</strong>
-          </div>
-          <h2>Круасан</h2>
-          <div class="item-actions">
-            <button type="button" class="btn-qty minus" data-id="croissant">−</button>
-            <span class="qty" id="qty-croissant">0</span>
-            <button type="button" class="btn-qty plus" data-id="croissant">+</button>
-          </div>
-        </article>
-
-        <article class="item-card" data-category="drink" data-id="smoothie" data-price="55">
-          <div class="item-top">
-            <span class="tag">Напій</span>
-            <strong class="price">55 kr</strong>
-          </div>
-          <h2>Ягідний смузі</h2>
-          <div class="item-actions">
-            <button type="button" class="btn-qty minus" data-id="smoothie">−</button>
-            <span class="qty" id="qty-smoothie">0</span>
-            <button type="button" class="btn-qty plus" data-id="smoothie">+</button>
-          </div>
-        </article>
-      </section>
-
-      <aside class="cart-card" id="cartCard">
-        <h2>Ваше замовлення</h2>
-
-        <div class="discount-banner" id="discountBanner">
-          Наберіть на 150 kr, щоб отримати знижку 10%
-        </div>
-
-        <!-- РІВЕНЬ 3: виводь рядки чека всередині #receiptList -->
-        <ul class="receipt-list" id="receiptList">
-          <li class="empty-msg">Кошик порожній</li>
-        </ul>
-
-        <div class="totals">
-          <div class="row">
-            <span>Позицій</span>
-            <strong id="totalItems">0</strong>
-          </div>
-          <div class="row">
-            <span>Сума</span>
-            <strong id="subtotalPrice">0 kr</strong>
-          </div>
-          <div class="row total-row">
-            <span>Разом</span>
-            <strong id="finalPrice">0 kr</strong>
-          </div>
-        </div>
-
-        <button type="button" class="btn-clear" id="clearCartBtn">Очистити кошик</button>
-      </aside>
-    </div>
-  </main>
-
-  <script src="app.js"></script>
+<main>
+<h1>Лічильник</h1>
+<section>
+  <output id="value">0</output>
+  <button type="button" onclick="plus()">+</button>
+  <button type="button" onclick="minus()">−</button>
+  <button type="button" onclick="resetCount()">Скинути</button>
+</section>
+<p>Зараз працює лише «+». Відкрий <b>app.js</b> у VS Code. Після кожної зміни збережи файл і онови сторінку.</p>
+<ol>
+<li>Зміни крок кнопки «+» з 1 на 2.</li>
+<li>Зроби «−» за зразком «+». Треба віднімати 1.</li>
+<li>Зроби «Скинути»: поверни число до нуля.</li>
+</ol>
+<p><b>Перевірка:</b> натисни +, +, −, Скинути. Має бути 2 → 4 → 3 → 0.</p>
+<details><summary>Підказка</summary><p>У кожній кнопці два рядки: спочатку змінюєш <code>count</code>, потім викликаєш <code>show();</code>, щоб побачити число.</p></details>
+<p>Бонус: зроби так, щоб «−» не опускав число нижче нуля.</p>
+</main>
+<script src="app.js"></script>
 </body>
 </html>
